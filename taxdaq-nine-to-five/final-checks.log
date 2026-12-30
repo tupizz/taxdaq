@@ -1,0 +1,312 @@
+TAXDAQ final checks
+commit   96a64db98a091f2d6822b4a72b7df16e03cbd972
+base     47f69d8ffa3ddd50047d7ece3369697dacb3437f (origin/main)
+date     2026-12-30T21:26:38Z
+node     v24.13.0, macOS 27.3.1, Google Chrome 159.0.8154.113 
+tree     0 uncommitted files
+
+$ /tmp/t4h-community/venv/bin/python -I /tmp/t4h-community/community.py 47f69d8ffa3ddd50047d7ece3369697dacb3437f
+Community checks passed.
+[exit 0, 1 s]
+
+$ npx prettier --check src/nine-to-five.js src/nine-to-five.jsx src/nine-to-five.css tests/nine-to-five.js tests/nine-to-five.test.js worker.jsx src/app.jsx src/client.jsx src/common.jsx src/spending.jsx src/pt-BR.json README.md
+Checking formatting...
+All matched files use Prettier code style!
+[exit 0, 1 s]
+
+$ npm test
+
+> taxdaq@1.3.2 test
+> node --test tests/*.test.js
+
+✔ all country clocks have coherent annual units, populations, and trend values (1.680958ms)
+✔ reported category and government-level totals disclose their coverage exceptions (0.34675ms)
+✔ clock rate and year-to-date estimates conserve annual totals over local calendar time (27.744708ms)
+✔ local midnight and DST transitions keep clock progress bounded (0.63025ms)
+✔ All country projections and both YTD comparisons use matched periods, currencies and denominators (62.33825ms)
+✔ Germany and South Korea use 2026 GDP growth and published 2025 tax totals (0.224125ms)
+✔ Matched year fractions align March dates and never invent a February 29 (0.110208ms)
+✔ Brazil household example scales to 62.5 percent of gross earnings (0.691167ms)
+✔ Brazil's clock includes IRPF and ICMS only within Treasury groups and reconciles rounding (0.83225ms)
+✔ Salary and personal IRPF use the same annual base plus separate 13th withholding (16.289625ms)
+✔ São Paulo ICMS is inside the final price and never added on top of basket taxes (0.162042ms)
+✔ Espírito Santo changes only the ICMS rate of the personal scenario (0.146542ms)
+✔ Employer details reconcile without including FGTS in taxes (0.336709ms)
+✔ every amount has a dated official source and every reference resolves (0.757959ms)
+✔ the completed return closes the damage found and nothing else (0.63425ms)
+✔ a later payment changes the balance once and a fine never does (0.23275ms)
+✔ a freeze adds no cash returned and no balance (0.075416ms)
+✔ the ongoing case owes the judgment with interest, less two returns (0.275792ms)
+✔ the latest order sets what is owed and any rounded part marks it (0.228167ms)
+✔ a missing figure or another currency leaves the balance unknown (1.202625ms)
+✔ reports are never read, so a repeated figure changes nothing (0.291167ms)
+✔ a loss overturned on appeal leaves the balance unknown again (0.121917ms)
+✔ Salary comparison follows the selected country and requires two supported payrolls (0.641875ms)
+✔ Debt accepts other listed countries without replacing the primary country (0.162459ms)
+✔ ACSP applies the local per-second increment exactly once and expires at midnight (20.0275ms)
+✔ GDP uses only completed quarters and prorates the residual through the local day (0.556667ms)
+✔ Every seeded GDP estimate matches clock units and yields a finite positive amount (84.863125ms)
+✔ Domestic and OECD observations stay separate, with matched HDI years (6.581417ms)
+✔ Tax days distinguish unavailable observations from real zeroes (0.206333ms)
+✔ Hypothetical losses require an explicit valid input and support decimal commas (0.243416ms)
+✔ Modeled revenue gaps use income peers, preserve gaps and separate percentages from scores (35.902917ms)
+✔ annual reports and scenarios reconcile (3.976042ms)
+✔ progressive rates, payroll caps, regional credits and consumption (2.650083ms)
+✔ matched Treasury reporting windows and malformed input (3.824083ms)
+✔ country routes and local time (26.566916ms)
+✔ correlation and rank ties (0.240583ms)
+✔ clock advances through the repeated local hour (0.185333ms)
+✔ Per capita uses the same year-to-date estimate as This year, resetting at local midnight on January 1 (0.456666ms)
+✔ Clock GDP percentages match the same revenue series and year (7.621625ms)
+✔ Brazil uses Receita annual offsets, relief limits and separate IBPT benchmark (0.39375ms)
+✔ IRS standard deduction and 2026 marginal tax thresholds (0.543541ms)
+✔ Canada deducts enhanced CPP before applying federal and Alberta schedules (0.6215ms)
+✔ Mexico uses fixed quotas and an inclusive monthly subsidy ceiling (0.659042ms)
+✔ Only show tax days when monthly expenses fit take-home pay (0.572958ms)
+✔ Brazil defaults to Treasury 2025 expenditure types and keeps the separate 2024 functional breakdown (0.221208ms)
+✔ Year-end balances interpolate in local time, including decreases and missing data (7.555291ms)
+✔ Every picker option has a snapshot and debt never uses an unrelated country (30.653625ms)
+✔ Central bank records preserve holds, the Fed range and Copom meeting numbers (0.276291ms)
+✔ RSS and Atom headlines accept secure links, ignore invalid dates and scripts (1.748417ms)
+✔ A dollar quote measures the price of one USD and preserves missing prior periods (2.402792ms)
+✔ Correlations require variation and match only complete adjacent months (1.020333ms)
+✔ Household credit balances reconcile without counting card components twice (2.479ms)
+✔ Comparison covers the entire household balance in either country order (1.585792ms)
+✔ Missing household data is distinct from a reported zero (0.150875ms)
+✔ every city year and school record satisfies accounting and identifier invariants (1.722459ms)
+✔ São Bernardo matches Santo André on budget and public-school INSE while leading every exam cycle (0.956125ms)
+✔ 2025-blind school matching never reads exam outcomes and the gap survives in 2025 (3.438167ms)
+✔ gap persists in schools with 2019 IDEB and under tighter matching calipers (1.408ms)
+✔ missing or negative values, self-matching, duplicate IDs, and manual pairs fail cleanly (0.868167ms)
+✔ R$2,000 example: cost, split and days of pay (1.447041ms)
+✔ Published rate is reproduced: personal, Aro (1.024458ms)
+✔ Published rate is reproduced: vehicle, BYD illustration (0.31275ms)
+✔ Published rate is reproduced: INSS payroll, Agibank (0.538667ms)
+✔ Published rate is reproduced: civil servant payroll, Inter (0.437666ms)
+✔ Published rate is reproduced: private payroll, 48 installments (0.3025ms)
+✔ Published rate is reproduced: mortgage, Caixa, fixed (1.643291ms)
+✔ Cents lost when a store rounds the installments down are not an error (0.374291ms)
+✔ Changing the installment leaves the cash price at 38 days of pay (0.580292ms)
+✔ Cash, interest and total each round to the nearest day of pay (0.696916ms)
+✔ Known gaps against published rates stay visible (0.51575ms)
+✔ Interest paid never exceeds the amount paid (9.246875ms)
+✔ Payoff at the contract rate matches the review of PR 16 (0.852917ms)
+✔ Payoff during an unpaid grace period is counted on the first due date (0.2405ms)
+✔ A contract rate above the full cost of the loan is refused (0.059959ms)
+✔ Schedules recover a known rate through grace periods (128.481166ms)
+✔ Payments typed one by one match the regular schedule (8.17ms)
+✔ Invalid forms name the field to fix (0.205792ms)
+✔ Saving the installment reaches the cash price first (0.423375ms)
+✔ A CDI of zero is honored and only an empty field uses the published rate (0.08825ms)
+✔ Break-even rate rises with defaults (0.041583ms)
+✔ Bundled Central Bank rates are complete and plausible (0.556916ms)
+✔ Language negotiation respects an explicit choice and browser priorities (0.745667ms)
+✔ Localized URLs keep country identity, currency and language separate (3.26425ms)
+✔ Brazilian numeric input accepts grouping and decimal commas (1.645791ms)
+✔ All collection categories, government levels and departments are translated (1.811334ms)
+✔ Clock magnitudes show localized units and promote rounded values at each boundary (0.319875ms)
+✔ Lowercase k abbreviates thousands in both languages without changing exact amounts (0.2455ms)
+✔ English amounts support grouped income and cents (0.185667ms)
+✔ Collection rates round to two decimals, including small amounts and unit boundaries (0.147583ms)
+✔ Whole minutes add up to the closing time (0.908458ms)
+✔ The day runs longest first unless the reader picks a function (0.230542ms)
+✔ A missing pension figure is never shown as zero (0.299375ms)
+✔ Funding separates a deficit from a surplus (0.0765ms)
+✔ The hour hand follows a real clock (0.8385ms)
+✔ Times read correctly in both languages (0.140542ms)
+✔ Every country has a full day that agrees with TAXDAQ's totals (4.927291ms)
+✔ Accounts that disagree are left out and keep their figures (0.219708ms)
+✔ Brazil matches the National Treasury accounts (4.093542ms)
+✔ every tender has valid dates, bulk flag, positive unit math and official PNCP URL (0.746833ms)
+✔ prior comparables use publication timestamps, exclude ties, and handle timezones safely (0.794459ms)
+✔ missing or invalid cutoffs fail closed and unknown stages throw (0.362167ms)
+✔ São Bernardo simvastatin 20 mg is flagged as unusual_price against its bid-close benchmark while estimates stay reference_only (0.225333ms)
+✔ chronological bulk replay has no false alarms on later June 2026 awards (0.395125ms)
+✔ sensitivity check including Diadema small 2025 lots keeps São Bernardo flagged at look_again (0.086667ms)
+✔ hiding the published winning price returns missing_price and no alert (retrospective check) (0.980292ms)
+✔ two-level winning-bid thresholds use exact scaled integer comparison and reject inverted ratios (0.281ms)
+✔ PISA scores and program reviews use known countries and areas (0.8115ms)
+✔ Brazil and US comparisons match the reviewed costs, results and peers (1.378958ms)
+✔ Peers have a similar income and verdicts agree in both directions (13.015834ms)
+✔ Missing data never becomes a comparison (0.269375ms)
+✔ Interest, replacement, new assets and the rest add up to all spending (0.283875ms)
+✔ A hundred coins stay a hundred after rounding (0.209042ms)
+✔ Program reviews are counted once per report and sorted (0.19325ms)
+✔ Due dates skip weekends and national holidays (2.091833ms)
+✔ Every area offers a program and the request asks its own government (0.591208ms)
+✔ Every band starts with the same nominal salary in both currencies (0.537042ms)
+✔ Six budgets reconcile through payroll and spending (7.67475ms)
+✔ Low incomes allow a small surplus or a shortfall without charging consumption tax twice (0.222542ms)
+✔ Salary alone determines employer charges and FGTS, not expense amounts or injected rates (0.096334ms)
+✔ Groceries, travel and health insurance use fixed tax shares (0.117625ms)
+✔ Texas sales and hotel taxes are extracted and employer caps exclude additional Medicare (0.122625ms)
+✔ Invalid salary, amounts or unknown keys cannot produce a result (0.074833ms)
+✔ The comparison uses only income and consumption taxes over gross pay (0.133792ms)
+✔ CLT average includes 13th pay and only the vacation premium, with FGTS and charges (0.107ms)
+✔ Annual vacation premium affects relief while 13th salary has separate IR and INSS (0.17075ms)
+✔ Employer and employee amounts add to combined taxes (0.197542ms)
+✔ Percentages of employer cost include both payers and follow edited spending (0.11375ms)
+✔ The chart uses take-home pay after consumption taxes, excluding the FGTS deposit (0.182625ms)
+✔ Each clock starts spending at zero and reconciles categories and financing independently (5.628667ms)
+✔ Brazil uses the same tax receipts and spending total across views (0.450875ms)
+✔ July fiscal years and missing data are handled explicitly (0.183209ms)
+✔ Only groups multiple categories below one percent and preserves the full spending total (5.415541ms)
+✔ Category forecasts combine federal changes and national totals (0.649ms)
+✔ Years after the last federal report keep its spending mix (0.662167ms)
+✔ All country windows reconcile to local calendar-year estimates (6.471333ms)
+✔ Texas is the default and the state calculation does not reach the Brazilian payroll (2.3335ms)
+✔ All 50 states and DC reconcile pay, employee taxes and employer cost across bands (5.26525ms)
+✔ No wage income tax does not preclude a state payroll deduction (0.597916ms)
+✔ California 2026 Schedule X, SDI, training tax and reduced FUTA credit (0.116084ms)
+✔ New York graduated rates, recapture, paid leave cap and flat-tax Pennsylvania (0.230541ms)
+✔ imported tallies match the official counts and the ballots (0.998625ms)
+✔ individual ballots match the official records read by hand (0.211084ms)
+✔ four votes and two articles about one bill count as one measure (0.282208ms)
+✔ only the latest final vote with ballots decides (1.213875ms)
+✔ only a yes on a bill with an official basis counts for its effect (0.549125ms)
+✔ a missing ballot is not a no and stays in the lawmaker's chamber (0.64775ms)
+ℹ tests 146
+ℹ suites 0
+ℹ pass 146
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.950542
+[exit 0, 0 s]
+
+$ npm run seo:check
+
+> taxdaq@1.3.2 seo:check
+> npm run build && node --test --test-isolation=none --test-force-exit tests/sitemap.js
+
+
+> taxdaq@1.3.2 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2307 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/.vite/manifest.json                                         1.17 kB │ gzip:   0.32 kB
+dist/assets/ibm-plex-mono-latin-400-normal-pQfRb10J.woff2       13.94 kB
+dist/assets/inter-latin-wght-normal-CPo4TwZS.woff2              46.62 kB
+dist/assets/source-serif-4-latin-wght-normal-BbGkfEy-.woff2     53.86 kB
+dist/assets/client-Br5ZW8ou.css                                100.26 kB │ gzip:  22.53 kB
+dist/assets/client-BXm6x0VR.js                               2,183.07 kB │ gzip: 782.96 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 874ms
+Verified 442 canonical sitemap URLs across en, pt-BR
+✔ tests/sitemap.js (0.424375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3744.026834
+[exit 0, 6 s]
+
+$ ./node_modules/.bin/wrangler deploy --dry-run
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+✨ Read 235 files from the assets directory ./dist
+Total Upload: 5038.02 KiB / gzip: 1400.97 KiB
+Your Worker has access to the following bindings:
+Binding                  Resource         
+env.DB (taxdaq)          D1 Database      
+env.ASSETS               Assets           
+
+--dry-run: exiting now.
+[exit 0, 9 s]
+
+$ node tests/nine-to-five.js
+9-to-5 review passed http://localhost:19377
+[exit 0, 66 s]
+
+$ npm run review
+
+> taxdaq@1.3.2 review
+> node tests/review.js
+
+Interactive review passed: http://localhost:19377
+[]
+[exit 0, 33 s]
+
+$ node tests/portuguese.js
+Portuguese review passed http://localhost:19377
+[exit 0, 24 s]
+
+$ node tests/indicators.js
+Tax days, HDI, CPI, scenarios and GDP passed http://localhost:19377
+[]
+[exit 0, 23 s]
+
+$ node tests/losses.js
+Loss amounts, colors, neutral zeroes, expanded rows and collection colors passed at http://localhost:19377
+[exit 0, 39 s]
+
+$ node tests/routes.js
+442 unique rendered pages verified at http://localhost:19377
+189 live clock payloads checked
+[exit 0, 76 s]
+
+$ python3 scripts/nine-to-five-check.py
+Difference from Eurostat, in minutes of the day (1% of GDP = 4.8)
+  total     30 countries, median 3.6, largest FR -6.0, CH -5.7, CY +5.7
+  interest  30 countries, median 0.2, largest IS -1.6, HU -1.0, AT -0.7
+  pensions  30 countries, median 0.5, largest NO -6.4, BG +5.4, FR -1.5
+  health    30 countries, median 0.4, largest NO +4.2, HU -3.2, HR -1.4
+  education 30 countries, median 0.2, largest HU +2.9, CH -2.7, CY +1.5
+  economy   30 countries, median 0.4, largest LV -2.2, HU -1.9, ES -1.4
+Interest, latest year since 2022, 93 general governments at the IMF
+  BRA 2025 9.90% of GDP, 48 min
+  ZAF 2024 5.54% of GDP, 27 min
+  NAM 2024 5.38% of GDP, 26 min
+  ISL 2023 5.37% of GDP, 26 min
+[exit 0, 1 s]
+
+Merging with the open pull requests (git merge-tree --write-tree, nothing written to the branch)
+main 47f69d8
+#22 ec4b9e3 no conflicts
+#25 f8b026e no conflicts
+#26 3d8fb51 no conflicts
+#27 18f6398 no conflicts
+This branch with #22 + #26 + #27 together: no conflicts
+This branch with #25 + #26 + #27 together: no conflicts
+#22 and #25 conflict with each other in README.md, with or without this branch
