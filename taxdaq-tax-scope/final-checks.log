@@ -1,0 +1,381 @@
+Checks on the final commit, 31 December 2026, macOS. Paths are relative to the repository.
+Commit 52ebccebfb54be930215a92056aba8ee22fd2f0e, branch keep-one-tax-definition, base b1a4ee96a9d152d033f403b7319b00f2f740abdd (origin/main).
+
+=== 1. Repository checks
+$ node --version
+v24.13.0
+$ npm test
+ℹ tests 171
+ℹ pass 171
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+$ npm run seo:check   (builds first)
+✓ built in 2.38s
+Verified 442 canonical sitemap URLs across en, pt-BR
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+$ npx wrangler deploy --dry-run
+Total Upload: 5042.04 KiB / gzip: 1402.38 KiB
+--dry-run: exiting now.
+$ python community.py $(git merge-base origin/main HEAD)
+Community checks passed.
+$ python3 scripts/audit-baselines.py   (main and this branch, same result)
+  "clock_rows_with_issues": 0,
+  "source_or_reconstruction_issues": 25,
+
+=== 2. The new tests on the code of main
+✖ a newer central government figure never hides a higher figure for all of government
+✖ each affected country shows the figure that covers the most taxes
+✔ the bundled clocks match a new compile of the bundled data
+✖ the API replaces stored rows from the previous release, except those the OECD updates
+✖ the weekly refresh publishes after the change of year and size
+✖ the clock names the year and the coverage behind an older or narrower figure
+✖ a new year marks only the figures the usual publishing delay does not explain
+✖ rankings name the rows that cover the central government only
+✖ the sources page says what each fallback series covers
+✖ the sources page names the year of the share it applies
+ℹ pass 1
+ℹ fail 9
+
+=== 3. The new tests with the finished code broken on purpose
+== newest-year-wins | ℹ pass 6 ℹ fail 4 
+✖ a newer central government figure never hides a higher figure for all of government
+✖ each affected country shows the figure that covers the most taxes
+✖ the bundled clocks match a new compile of the bundled data
+✖ the weekly refresh publishes after the change of year and size
+== wide-first-without-comparison | ℹ pass 7 ℹ fail 3 
+✖ each affected country shows the figure that covers the most taxes
+✖ the bundled clocks match a new compile of the bundled data
+✖ the weekly refresh publishes after the change of year and size
+== stored-rows-not-replaced | ℹ pass 4 ℹ fail 6 
+✖ a new year marks only the figures the usual publishing delay does not explain
+✖ the API replaces stored rows from the previous release, except those the OECD updates
+✖ the clock names the year and the coverage behind an older or narrower figure
+✖ the sources page names the year of the share it applies
+✖ the sources page says what each fallback series covers
+✖ the weekly refresh publishes after the change of year and size
+== every-row-from-the-build | ℹ pass 9 ℹ fail 1 
+✖ the API replaces stored rows from the previous release, except those the OECD updates
+== mark-one-year-later | ℹ pass 8 ℹ fail 2 
+✖ a new year marks only the figures the usual publishing delay does not explain
+✖ the clock names the year and the coverage behind an older or narrower figure
+== mark-one-year-earlier | ℹ pass 8 ℹ fail 2 
+✖ a new year marks only the figures the usual publishing delay does not explain
+✖ the clock names the year and the coverage behind an older or narrower figure
+== mark-only-tax-ranking | ℹ pass 9 ℹ fail 1 
+✖ rankings name the rows that cover the central government only
+== macao-marked | ℹ pass 6 ℹ fail 4 
+✖ a new year marks only the figures the usual publishing delay does not explain
+✖ rankings name the rows that cover the central government only
+✖ the clock names the year and the coverage behind an older or narrower figure
+✖ the sources page says what each fallback series covers
+== old-sources-sentence | ℹ pass 9 ℹ fail 1 
+✖ the sources page names the year of the share it applies
+
+=== 4. Every country through the served API, main against this branch
+Both servers had the rows that the code on main stores.
+countries 220, identical 178, changed 11, without a clock 31
+RU Russia | 2024 taxwb 10.87% $311.1bn -> 2023 grd 30.47% $871.9bn | growth 11.23 -> 11.23
+AE United Arab Emirates | 2024 taxwb 0.62% $4.1bn -> 2022 grd 20.00% $132.2bn | growth 7.59 -> 7.59
+BY Belarus | 2024 taxwb 13.04% $14.1bn -> 2023 grd 35.34% $38.2bn | growth 12.56 -> 12.56
+BA Bosnia & Herzegovina | 2024 taxwb 20.22% $7.5bn -> 2023 grd 37.14% $13.8bn | growth 10.94 -> 10.94
+CY Cyprus | 2024 taxwb 22.93% $10.2bn -> 2023 grd 28.15% $12.5bn | growth 7.50 -> 7.50
+TZ Tanzania | 2024 taxwb 11.47% $11.0bn -> 2023 grd 11.48% $11.0bn | growth 7.33 -> 7.33
+ET Ethiopia | 2024 taxwb 3.40% $4.3bn -> 2023 grd 6.82% $8.7bn | growth 0.63 -> 0.63
+AL Albania | 2025 taxwb 18.95% $6.2bn -> 2023 grd 25.47% $8.3bn | growth 8.84 -> 8.84
+MK North Macedonia | 2024 taxwb 17.53% $3.7bn -> 2023 grd 29.55% $6.3bn | growth 10.94 -> 10.94
+TJ Tajikistan | 2024 taxwb 10.71% $2.3bn -> 2022 grd 19.74% $4.2bn | growth 20.36 -> 20.36
+GW Guinea-Bissau | 2024 taxwb 8.31% $0.2bn -> 2023 grd 9.17% $0.3bn | growth 10.87 -> 10.87
+
+=== 5. Clocks with a mark, by date
+At noon UTC on 31 December six Pacific countries are already in 2027, so their 2024 share has a mark.
+2026-12-31T12:00:00Z clocks 189 {
+  '2020 data': 5,
+  '2023 data': 24,
+  '2024 data, central government': 3,
+  'no mark': 136,
+  '2022 data': 7,
+  '2024 data': 6,
+  '2016 data': 1,
+  '2019 data, central government': 1,
+  '2021 data': 4,
+  '2019 data': 1,
+  '2015 data': 1
+}
+US=no mark, BR=no mark, CA=no mark, MX=no mark, DE=no mark, RU=2023 data, AE=2022 data, LB=2024 data, central government, MO=no mark, SA=2024 data, central government
+no GDP line: FJ:2024 data, MH:2024 data, NR:2024 data, TV:2022 data
+2027-01-02T12:00:00Z clocks 182 {
+  '2023 data': 24,
+  '2024 data, central government': 2,
+  'no mark': 77,
+  '2024 data': 61,
+  '2022 data': 7,
+  '2020 data': 4,
+  '2016 data': 1,
+  '2019 data, central government': 1,
+  '2021 data': 3,
+  '2019 data': 1,
+  '2015 data': 1
+}
+US=no mark, BR=no mark, CA=no mark, MX=no mark, DE=no mark, RU=2023 data, AE=2022 data, LB=undefined, MO=2024 data, SA=2024 data, central government
+no GDP line: 
+2026-12-15T12:00:00Z clocks 189 {
+  '2020 data': 5,
+  '2023 data': 24,
+  '2024 data, central government': 3,
+  'no mark': 142,
+  '2022 data': 7,
+  '2016 data': 1,
+  '2019 data, central government': 1,
+  '2021 data': 4,
+  '2019 data': 1,
+  '2015 data': 1
+}
+US=no mark, BR=no mark, CA=no mark, MX=no mark, DE=no mark, RU=2023 data, AE=2022 data, LB=2024 data, central government, MO=no mark, SA=2024 data, central government
+no GDP line: 
+
+=== 6. Built site in three browsers
+ok   chromium 1280 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 652  
+ok   chromium 1280 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 620  
+ok   chromium 1280 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 652  
+ok   chromium 1280 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 620  
+ok   chromium 1280 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 525  
+ok   chromium 1280 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 517  
+ok   chromium 1280 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 652  
+ok   chromium 1280 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   chromium 1280 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   chromium 1280 /countries?country=RU&year=2024 | Russiacentral government   
+ok   chromium 1280 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central   
+ok   chromium 1280 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   chromium 1280 /efficiency?country=TJ | 10.75%central government   
+ok   chromium 1280 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   chromium 1280 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   chromium 1280 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   chromium 1280 /sources?country=LB | central government only, without most social contributions   
+ok   chromium 1280 /my-taxes?country=AD | World Bank, central government 2024   
+chromium 1280: 18/18 passed
+ok   chromium 768 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 359  
+ok   chromium 768 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 328  
+ok   chromium 768 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 359  
+ok   chromium 768 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 328  
+ok   chromium 768 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 232  
+ok   chromium 768 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 224  
+ok   chromium 768 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 359  
+ok   chromium 768 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   chromium 768 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   chromium 768 /countries?country=RU&year=2024 | Russiacentral government   
+ok   chromium 768 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central   
+ok   chromium 768 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   chromium 768 /efficiency?country=TJ | 10.75%central government   
+ok   chromium 768 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   chromium 768 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   chromium 768 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   chromium 768 /sources?country=LB | central government only, without most social contributions   
+ok   chromium 768 /my-taxes?country=AD | World Bank, central government 2024   
+chromium 768: 18/18 passed
+ok   chromium 390 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data   
+ok   chromium 390 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023   
+ok   chromium 390 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data   
+ok   chromium 390 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022   
+ok   chromium 390 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government   
+ok   chromium 390 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central   
+ok   chromium 390 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data   
+ok   chromium 390 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   chromium 390 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   chromium 390 /countries?country=RU&year=2024 | Russiacentral government   
+ok   chromium 390 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central   
+ok   chromium 390 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   chromium 390 /efficiency?country=TJ | 10.75%central government   
+ok   chromium 390 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   chromium 390 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   chromium 390 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   chromium 390 /sources?country=LB | central government only, without most social contributions   
+ok   chromium 390 /my-taxes?country=AD | World Bank, central government 2024   
+chromium 390: 18/18 passed
+ok   webkit 1280 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 652  
+ok   webkit 1280 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 620  
+ok   webkit 1280 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 652  
+ok   webkit 1280 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 620  
+ok   webkit 1280 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 525  
+ok   webkit 1280 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 516  
+ok   webkit 1280 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 652  
+ok   webkit 1280 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   webkit 1280 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   webkit 1280 /countries?country=RU&year=2024 | Russiacentral government   
+ok   webkit 1280 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   webkit 1280 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   webkit 1280 /efficiency?country=TJ | 10.75%central government   
+ok   webkit 1280 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   webkit 1280 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   webkit 1280 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   webkit 1280 /sources?country=LB | central government only, without most social contributions   
+ok   webkit 1280 /my-taxes?country=AD | World Bank, central government 2024   
+webkit 1280: 18/18 passed
+ok   webkit 768 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 359  
+ok   webkit 768 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 328  
+ok   webkit 768 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 359  
+ok   webkit 768 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 328  
+ok   webkit 768 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 232  
+ok   webkit 768 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 224  
+ok   webkit 768 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 359  
+ok   webkit 768 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   webkit 768 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   webkit 768 /countries?country=RU&year=2024 | Russiacentral government   
+ok   webkit 768 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   webkit 768 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   webkit 768 /efficiency?country=TJ | 10.75%central government   
+ok   webkit 768 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   webkit 768 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   webkit 768 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   webkit 768 /sources?country=LB | central government only, without most social contributions   
+ok   webkit 768 /my-taxes?country=AD | World Bank, central government 2024   
+webkit 768: 18/18 passed
+ok   webkit 390 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data   
+ok   webkit 390 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023   
+ok   webkit 390 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data   
+ok   webkit 390 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022   
+ok   webkit 390 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government   
+ok   webkit 390 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central   
+ok   webkit 390 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data   
+ok   webkit 390 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   webkit 390 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   webkit 390 /countries?country=RU&year=2024 | Russiacentral government   
+ok   webkit 390 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   webkit 390 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   webkit 390 /efficiency?country=TJ | 10.75%central government   
+ok   webkit 390 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   webkit 390 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   webkit 390 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   webkit 390 /sources?country=LB | central government only, without most social contributions   
+ok   webkit 390 /my-taxes?country=AD | World Bank, central government 2024   
+webkit 390: 18/18 passed
+ok   firefox 1280 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 652  
+ok   firefox 1280 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 620  
+ok   firefox 1280 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 652  
+ok   firefox 1280 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 620  
+ok   firefox 1280 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 525  
+ok   firefox 1280 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 517  
+ok   firefox 1280 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 652  
+ok   firefox 1280 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   firefox 1280 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   firefox 1280 /countries?country=RU&year=2024 | Russiacentral government   
+ok   firefox 1280 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   firefox 1280 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   firefox 1280 /efficiency?country=TJ | 10.75%central government   
+ok   firefox 1280 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   firefox 1280 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   firefox 1280 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   firefox 1280 /sources?country=LB | central government only, without most social contributions   
+ok   firefox 1280 /my-taxes?country=AD | World Bank, central government 2024   
+firefox 1280: 18/18 passed
+ok   firefox 768 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data | px to the coin 359  
+ok   firefox 768 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023 | px to the coin 328  
+ok   firefox 768 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data | px to the coin 359  
+ok   firefox 768 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022 | px to the coin 328  
+ok   firefox 768 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government | px to the coin 232  
+ok   firefox 768 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central | px to the coin 224  
+ok   firefox 768 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data | px to the coin 359  
+ok   firefox 768 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   firefox 768 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   firefox 768 /countries?country=RU&year=2024 | Russiacentral government   
+ok   firefox 768 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   firefox 768 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   firefox 768 /efficiency?country=TJ | 10.75%central government   
+ok   firefox 768 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   firefox 768 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   firefox 768 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   firefox 768 /sources?country=LB | central government only, without most social contributions   
+ok   firefox 768 /my-taxes?country=AD | World Bank, central government 2024   
+firefox 768: 18/18 passed
+ok   firefox 390 /countries/russia | Taxes YTD ≈ 30.47% of GDP | 2023 data   
+ok   firefox 390 /pt-br/countries/russia | Tributos no ano ≈ 30,47% do PIB | Dados de 2023   
+ok   firefox 390 /countries/united-arab-emirates | Taxes YTD ≈ 20.00% of GDP | 2022 data   
+ok   firefox 390 /pt-br/countries/united-arab-emirates | Tributos no ano ≈ 20,00% do PIB | Dados de 2022   
+ok   firefox 390 /countries/lebanon | Taxes YTD ≈ 9.49% of GDP | 2024 data, central government   
+ok   firefox 390 /pt-br/countries/lebanon | Tributos no ano ≈ 9,49% do PIB | Dados de 2024, governo central   
+ok   firefox 390 /countries/macao-sar-china | Taxes YTD ≈ 27.46% of GDP | 2024 data   
+ok   firefox 390 /countries/germany | Taxes YTD ≈ 38.43% of GDP | no mark   
+ok   firefox 390 /pt-br/countries/germany | Tributos no ano ≈ 38,43% do PIB | no mark   
+ok   firefox 390 /countries?country=RU&year=2024 | Russiacentral government   
+ok   firefox 390 /pt-br/countries?country=RU&year=2024 | Rússiagoverno central  | React #418 
+ok   firefox 390 /countries?country=DE&year=2024&indicator=workerDays |  | no mark   
+ok   firefox 390 /efficiency?country=TJ | 10.75%central government   
+ok   firefox 390 /pt-br/efficiency?country=TJ | 10,75%governo central   
+ok   firefox 390 /sources?country=RU | We apply the 2023 tax-to-GDP share to both years.   
+ok   firefox 390 /pt-br/sources?country=TJ | Aplicamos aos dois anos a proporção de tributos no PIB de 2022.   
+ok   firefox 390 /sources?country=LB | central government only, without most social contributions   
+ok   firefox 390 /my-taxes?country=AD | World Bank, central government 2024   
+firefox 390: 18/18 passed
+React #418 on /pt-br/countries also happens on main.
+
+=== 7. Contrast of the new line, worst pixel behind the text
+webkit 768 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+webkit 768 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+webkit 768 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+webkit 768 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+webkit 768 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+webkit 768 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+webkit 768 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+webkit 768 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+webkit 820 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+webkit 820 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+webkit 820 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+webkit 820 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+webkit 820 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+webkit 820 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+webkit 820 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+webkit 820 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+firefox 768 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+firefox 768 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+firefox 768 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+firefox 768 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+firefox 768 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+firefox 768 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+firefox 768 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+firefox 768 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+firefox 820 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+firefox 820 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+firefox 820 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+firefox 820 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+firefox 820 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+firefox 820 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+firefox 820 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+firefox 820 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+chromium 768 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+chromium 768 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+chromium 768 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+chromium 768 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+chromium 768 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+chromium 768 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+chromium 768 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+chromium 768 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+chromium 820 /en russia tab0 | "2023 data" 13px lines 1 worst 9.6 | over 0
+chromium 820 /en russia tab3 | "2023 data" 13px lines 1 worst 9.6 | over 0
+chromium 820 /en lebanon tab0 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+chromium 820 /en lebanon tab3 | "2024 data, central government" 13px lines 1 worst 9.6 | over 0
+chromium 820 /pt-br russia tab0 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+chromium 820 /pt-br russia tab3 | "Dados de 2023" 13px lines 1 worst 9.6 | over 0
+chromium 820 /pt-br lebanon tab0 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+chromium 820 /pt-br lebanon tab3 | "Dados de 2024, governo central" 13px lines 1 worst 9.6 | over 0
+Chromium also at 320, 390 and 1280 px: 8.9 at worst (Lebanon in Portuguese, 320 px).
+
+=== 8. Weekly refresh with the real OECD files, local database
+Before: rows stored by main. After: 189 rows saved. Russia 30.47% (2023), United Arab Emirates 20.00% (2022), Lebanon 9.49% (2024).
+
+=== 9. Page tests of the repository against the built site
+They ran from a copy that uses Playwright's Chromium instead of installed Chrome.
+442 unique rendered pages verified
+189 live clock payloads checked
+tests/portuguese.js: Portuguese review passed
+tests/review.js: Interactive review passed
+tests/losses.js: Loss amounts, colors, neutral zeroes, expanded rows and collection colors passed
+tests/nine-to-five.js: 9-to-5 review passed
+tests/indicators.js: FAILED at line 229, here and on main. It expects 2025 in the ticker tip, and it was already 2027 in China.
+tests/indicators.js with that date check widened: passed, here and on main.
+
+=== 10. Trial merges
+With #25 (50ede65): no conflict, 191 tests passed, build passed.
+With #31 (e3f8227): no conflict, 181 tests passed, build passed.
+#25 and #31 conflict with each other in src/style.css, also without this branch.
